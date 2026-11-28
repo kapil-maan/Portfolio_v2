@@ -1,33 +1,33 @@
 import React, { useState, useEffect } from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope, FaPhone, FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaJs, FaDatabase, FaCode } from 'react-icons/fa';
-import { SiTailwindcss, SiExpress, SiMongodb, SiCplusplus, SiLeetcode, SiGeeksforgeeks } from 'react-icons/si';
-
+import { SiTailwindcss, SiExpress, SiMongodb, SiCplusplus, SiLeetcode, SiGeeksforgeeks, SiPython, SiFastapi } from 'react-icons/si';
 
 const Hero = ({ personalInfo }) => {
   const titles = [
-    "Full Stack Developer",
-    "MERN Stack Developer",
-    "Problem Solver",
-    "B.Tech CSE Student @tech"
+    "Software Engineer",
+    "Generative AI Developer",
+    "Full Stack & Mobile Builder",
+    "LeetCode Knight (1970+)",
+    "Problem Solver & Algorithmic Thinker"
   ];
   
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
   const [currentText, setCurrentText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(150);
+  const [typingSpeed, setTypingSpeed] = useState(120);
 
   useEffect(() => {
     const handleTyping = () => {
       const fullTitle = titles[currentTitleIndex];
       if (!isDeleting) {
         setCurrentText(fullTitle.substring(0, currentText.length + 1));
-        setTypingSpeed(100);
+        setTypingSpeed(80);
         if (currentText === fullTitle) {
           setTimeout(() => setIsDeleting(true), 2000);
         }
       } else {
         setCurrentText(fullTitle.substring(0, currentText.length - 1));
-        setTypingSpeed(50);
+        setTypingSpeed(40);
         if (currentText === "") {
           setIsDeleting(false);
           setCurrentTitleIndex((prev) => (prev + 1) % titles.length);
@@ -41,11 +41,12 @@ const Hero = ({ personalInfo }) => {
 
   const techStack = [
     { icon: FaReact, color: "text-cyan-400", name: "React" },
+    { icon: SiPython, color: "text-amber-400", name: "Python" },
     { icon: FaNodeJs, color: "text-green-500", name: "Node.js" },
+    { icon: SiFastapi, color: "text-teal-400", name: "FastAPI" },
     { icon: SiTailwindcss, color: "text-sky-400", name: "Tailwind" },
     { icon: SiMongodb, color: "text-emerald-500", name: "MongoDB" },
-    { icon: SiExpress, color: "text-slate-300", name: "Express" },
-    { icon: SiCplusplus, color: "text-blue-500", name: "C++" }
+    { icon: SiCplusplus, color: "text-blue-500", name: "C++ (DSA)" }
   ];
 
   return (
@@ -66,7 +67,7 @@ const Hero = ({ personalInfo }) => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
               </span>
-              <span className="text-sm font-semibold tracking-wide uppercase">Open for Opportunities</span>
+              <span className="text-sm font-semibold tracking-wide uppercase">Open for Software & AI Engineering Roles</span>
             </div>
 
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.1] tracking-tight">
@@ -84,8 +85,8 @@ const Hero = ({ personalInfo }) => {
             </div>
 
             <p className="text-lg text-slate-400 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
-              Crafting high-performance web applications with modern technologies. 
-              Engineering <span className="text-white font-medium italic">scalable solutions</span> for complex problems.
+              Engineering high-performance full-stack architectures, low-latency mobile systems, and production-ready Generative AI solutions. 
+              Holding <span className="text-white font-medium italic">LeetCode Knight Badge (1970+ rating)</span> with an unbroken 1,000+ daily streak.
             </p>
 
             {/* Tech Stack Bubbles */}
@@ -102,7 +103,7 @@ const Hero = ({ personalInfo }) => {
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-5 mb-12">
               <a href="#projects" className="glow-btn px-8 py-4 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-600 to-indigo-700 shadow-xl shadow-cyan-900/20 hover:shadow-cyan-500/40 hover:-translate-y-1">
-                Explore Projects
+                Top 6 Projects
               </a>
               <a href="/v2_Kapil_Resume_lpu.pdf" target="_blank" rel="noopener noreferrer" className="px-8 py-4 rounded-xl font-bold text-slate-300 border border-slate-700 hover:bg-white/5 hover:text-white hover:border-slate-500 transition-all">
                 Download Resume
@@ -113,8 +114,8 @@ const Hero = ({ personalInfo }) => {
               {[
                 { icon: FaGithub, href: personalInfo?.github },
                 { icon: FaLinkedin, href: personalInfo?.linkedin },
-                {icon: SiLeetcode, href: personalInfo?.leetcode},
-                {icon: SiGeeksforgeeks, href: personalInfo?.gfg},
+                { icon: SiLeetcode, href: personalInfo?.leetcode },
+                { icon: SiGeeksforgeeks, href: personalInfo?.gfg },
                 { icon: FaEnvelope, href: `mailto:${personalInfo?.email}` }
               ].map((item, idx) => (
                 <a
@@ -157,7 +158,7 @@ const Hero = ({ personalInfo }) => {
                   </div>
                   <div>
                     <p className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Expertise</p>
-                    <p className="text-sm text-white font-bold">Full Stack Developer</p>
+                    <p className="text-sm text-white font-bold">Software & AI Engineer</p>
                   </div>
                 </div>
               </div>
@@ -168,8 +169,8 @@ const Hero = ({ personalInfo }) => {
                     <FaCode className="text-indigo-400 text-xl" />
                   </div>
                   <div>
-                    <p className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Status</p>
-                    <p className="text-sm text-white font-bold">Problem Solving</p>
+                    <p className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">DSA Benchmark</p>
+                    <p className="text-sm text-white font-bold">1970+ Rating • 1000+ Streak</p>
                   </div>
                 </div>
               </div>
